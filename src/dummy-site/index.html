@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevConf 2026 — Registration</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #1a1a2e;
+    background: #f7f7fb;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .subtitle { color: #666; margin-top: 0; margin-bottom: 28px; }
+  section {
+    background: #fff;
+    border: 1px solid #e2e2ea;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 16px; }
+  label { display: block; font-weight: 600; font-size: 0.9rem; margin: 14px 0 6px; }
+  label:first-of-type { margin-top: 0; }
+  input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .section-toggle {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e2e2ea;
+    border-radius: 10px;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-toggle::after { content: "+"; font-weight: 400; color: #888; }
+  .section-toggle[aria-expanded="true"]::after { content: "\2212"; }
+  .section-toggle[aria-expanded="true"] { margin-bottom: 16px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .section-body {
+    border: 1px solid #e2e2ea;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 4px 24px 20px;
+    margin-top: -16px;
+    margin-bottom: 16px;
+  }
+  .section-body[hidden] { display: none; }
+  button[type="submit"] {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover { background: #4338ca; }
+  #result {
+    background: #ecfdf3;
+    border: 1px solid #6ce9a6;
+    color: #05603a;
+    border-radius: 10px;
+    padding: 18px 24px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <h1>DevConf 2026</h1>
+  <p class="subtitle">Registration — October 14&ndash;16, Austin, TX</p>
+
+  <form id="registration-form">
+    <section>
+      <h2>Attendee Details</h2>
+
+      <label for="fullName">Full Name</label>
+      <input id="fullName" name="fullName" type="text" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="organization">Organization</label>
+      <input id="organization" name="organization" type="text" />
+
+      <label for="ticketType">Ticket Type</label>
+      <select id="ticketType" name="ticketType" required>
+        <option value="">Select...</option>
+        <option value="general">General</option>
+        <option value="vip">VIP</option>
+        <option value="student">Student</option>
+      </select>
+    </section>
+
+    <button type="button" class="section-toggle" aria-expanded="false" aria-controls="session-prefs">
+      Session Preferences
+    </button>
+    <div id="session-prefs" class="section-body" hidden>
+      <label for="preferredTrack">Preferred Track</label>
+      <select id="preferredTrack" name="preferredTrack">
+        <option value="">Select...</option>
+        <option value="engineering">Engineering</option>
+        <option value="design">Design</option>
+        <option value="product">Product</option>
+      </select>
+
+      <label for="workshop">Workshop</label>
+      <select id="workshop" name="workshop">
+        <option value="">Select...</option>
+        <option value="hands-on-ai">Hands-on AI</option>
+        <option value="leadership">Leadership</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+
+    <button type="button" class="section-toggle" aria-expanded="false" aria-controls="accessibility-prefs">
+      Dietary &amp; Accessibility
+    </button>
+    <div id="accessibility-prefs" class="section-body" hidden>
+      <label for="dietaryRestrictions">Dietary Restrictions</label>
+      <input id="dietaryRestrictions" name="dietaryRestrictions" type="text" />
+
+      <label for="accessibilityNeeds">Accessibility Needs</label>
+      <input id="accessibilityNeeds" name="accessibilityNeeds" type="text" />
+    </div>
+
+    <section style="margin-top: 16px;">
+      <button type="submit" id="register-btn">Register</button>
+    </section>
+  </form>
+
+  <div id="result" hidden>Registration submitted! A confirmation email is on its way.</div>
+
+  <script>
+    document.querySelectorAll(".section-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("aria-controls"));
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        target.hidden = expanded;
+      });
+    });
+
+    document.getElementById("registration-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("registration-form").hidden = true;
+      document.getElementById("result").hidden = false;
+    });
+  </script>
+</body>
+</html>
